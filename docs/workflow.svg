@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Steadfast workflow: a chat order is turned into a sheet row, sent to the courier, then tracked until delivery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101a33"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5eead4"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .card { fill: #151f3b; stroke: #5eead4; stroke-opacity: .28; }
+    .step { font-size: 14px; fill: #5eead4; letter-spacing: 2px; }
+    .title { font-size: 23px; font-weight: 700; fill: #f8fafc; }
+    .text { font-size: 15px; fill: #aab6cf; }
+    .code { font-size: 13.5px; fill: #e2e8f0; }
+    .flow { stroke: #5eead4; stroke-width: 2.5; stroke-dasharray: 6 5; marker-end: url(#arrow); animation: move 1s linear infinite; }
+    @keyframes move { to { stroke-dashoffset: -11; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+  <rect width="1200" height="400" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#grid)"/>
+
+  <text x="40" y="58" class="sans" font-size="30" font-weight="700" fill="#f8fafc">From chat message to doorstep</text>
+  <text x="40" y="88" class="sans text">Order management for online shops, running entirely inside Google Sheets</text>
+
+  <g class="sans">
+    <rect class="card" x="40" y="124" width="244" height="236" rx="14"/>
+    <text class="mono step" x="62" y="162">01  CAPTURE</text>
+    <text class="title" x="62" y="198">Order comes in</text>
+    <text class="text" x="62" y="226">One line per order,</text>
+    <text class="text" x="62" y="247">pasted into the sheet</text>
+    <rect x="58" y="274" width="208" height="64" rx="8" fill="#0b1020"/>
+    <text class="mono code" x="70" y="300">Rahim | 017… | Dhaka</text>
+    <text class="mono code" x="70" y="322">| K2 | 42 | 1500 | 120</text>
+
+    <rect class="card" x="332" y="124" width="244" height="236" rx="14"/>
+    <text class="mono step" x="354" y="162">02  PARSE</text>
+    <text class="title" x="354" y="198">One click</text>
+    <text class="text" x="354" y="226">Fills the columns and</text>
+    <text class="text" x="354" y="247">works out the prices</text>
+    <rect x="350" y="274" width="208" height="64" rx="8" fill="#0b1020"/>
+    <text class="mono code" x="362" y="300">Order    #1001</text>
+    <text class="mono code" x="362" y="322">Total    1500 BDT</text>
+
+    <rect class="card" x="624" y="124" width="244" height="236" rx="14"/>
+    <text class="mono step" x="646" y="162">03  DISPATCH</text>
+    <text class="title" x="646" y="198">Send to courier</text>
+    <text class="text" x="646" y="226">Calls the Steadfast API</text>
+    <text class="text" x="646" y="247">and saves the parcel ID</text>
+    <rect x="642" y="274" width="208" height="64" rx="8" fill="#0b1020"/>
+    <text class="mono code" x="654" y="300">POST /create_order</text>
+    <text class="mono code" x="654" y="322" style="fill:#5eead4">✓ parcel ID saved</text>
+
+    <rect class="card" x="916" y="124" width="244" height="236" rx="14"/>
+    <text class="mono step" x="938" y="162">04  TRACK</text>
+    <text class="title" x="938" y="198">Sync statuses</text>
+    <text class="text" x="938" y="226">Updates every open</text>
+    <text class="text" x="938" y="247">order in one go</text>
+    <rect x="934" y="274" width="208" height="64" rx="8" fill="#0b1020"/>
+    <text class="mono code" x="946" y="300">Pending → Shipped</text>
+    <text class="mono code" x="946" y="322" style="fill:#5eead4">→ Delivered</text>
+  </g>
+
+  <path class="flow" d="M289 242H325"/>
+  <path class="flow" d="M581 242H617"/>
+  <path class="flow" d="M873 242H909"/>
+</svg>
